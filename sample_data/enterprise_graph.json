@@ -1,0 +1,380 @@
+{
+  "name": "AegisChain Synthetic Enterprise Lab",
+  "version": "1.0.0",
+  "description": "Fully synthetic offline network/identity topology for authorized adversary emulation planning and defensive coverage validation. Contains no real asset identifiers or credentials.",
+  "nodes": [
+    {
+      "id": "ext-contractor-vpn",
+      "label": "Contractor VPN Endpoint",
+      "type": "entry",
+      "zone": "Internet",
+      "criticality": 1,
+      "is_entry": true,
+      "controls": ["MFA", "Geo-Fencing"]
+    },
+    {
+      "id": "ext-web-gateway",
+      "label": "Public Web Gateway",
+      "type": "entry",
+      "zone": "DMZ",
+      "criticality": 2,
+      "is_entry": true,
+      "controls": ["WAF", "Rate-Limiting"]
+    },
+    {
+      "id": "dmz-web-01",
+      "label": "DMZ Web Tier",
+      "type": "host",
+      "zone": "DMZ",
+      "criticality": 2,
+      "controls": ["EDR-Basic", "Patch-Management"]
+    },
+    {
+      "id": "dmz-app-01",
+      "label": "DMZ Application Tier",
+      "type": "host",
+      "zone": "DMZ",
+      "criticality": 3,
+      "controls": ["EDR-Basic"]
+    },
+    {
+      "id": "svc-build-agent",
+      "label": "CI/CD Build Agent",
+      "type": "service",
+      "zone": "Corp",
+      "criticality": 4,
+      "controls": ["Audit-Logging"]
+    },
+    {
+      "id": "id-jdoe",
+      "label": "Standard User (jdoe)",
+      "type": "identity",
+      "zone": "Corp",
+      "criticality": 2,
+      "controls": ["MFA"]
+    },
+    {
+      "id": "ws-finance-01",
+      "label": "Finance Workstation",
+      "type": "host",
+      "zone": "Corp",
+      "criticality": 2,
+      "controls": ["EDR-Full"]
+    },
+    {
+      "id": "id-svc-deploy",
+      "label": "Service Account (svc_deploy)",
+      "type": "identity",
+      "zone": "Corp",
+      "criticality": 4,
+      "controls": ["Audit-Logging"]
+    },
+    {
+      "id": "dc-corp-01",
+      "label": "Corporate Domain Controller",
+      "type": "host",
+      "zone": "Tier0",
+      "criticality": 5,
+      "controls": ["EDR-Full", "Tiering-Policy"]
+    },
+    {
+      "id": "id-tier0-admin",
+      "label": "Tier0 Administrator Identity",
+      "type": "identity",
+      "zone": "Tier0",
+      "criticality": 5,
+      "controls": ["MFA", "PIM"]
+    },
+    {
+      "id": "vault-secrets",
+      "label": "Production Secrets Vault",
+      "type": "crown_jewel",
+      "zone": "Tier0",
+      "criticality": 5,
+      "is_crown_jewel": true,
+      "controls": ["Encryption", "Audit-Logging"]
+    },
+    {
+      "id": "db-payroll",
+      "label": "Payroll Database",
+      "type": "crown_jewel",
+      "zone": "Tier0",
+      "criticality": 5,
+      "is_crown_jewel": true,
+      "controls": ["Encryption", "DLP"]
+    },
+    {
+      "id": "code-signing-ca",
+      "label": "Code Signing CA",
+      "type": "crown_jewel",
+      "zone": "Tier0",
+      "criticality": 5,
+      "is_crown_jewel": true,
+      "controls": ["HSM", "Dual-Control"]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "ext-contractor-vpn",
+      "to": "id-jdoe",
+      "relation": "vpn_identity_login",
+      "tactic_id": "TA0001",
+      "technique_id": "T1078",
+      "weight": 1,
+      "description": "Modeled contractor VPN authentication to a standard identity."
+    },
+    {
+      "id": "e02",
+      "from": "ext-contractor-vpn",
+      "to": "ws-finance-01",
+      "relation": "vpn_workstation_access",
+      "tactic_id": "TA0001",
+      "technique_id": "T1078",
+      "weight": 1,
+      "description": "Modeled VPN session granting workstation reachability."
+    },
+    {
+      "id": "e03",
+      "from": "ext-web-gateway",
+      "to": "dmz-web-01",
+      "relation": "public_http_route",
+      "tactic_id": "TA0001",
+      "technique_id": "T1190",
+      "weight": 1,
+      "description": "Modeled inbound web routing from the gateway to the DMZ web tier."
+    },
+    {
+      "id": "e04",
+      "from": "dmz-web-01",
+      "to": "dmz-app-01",
+      "relation": "app_tier_rpc",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1.2,
+      "description": "Modeled service-to-service RPC between DMZ tiers."
+    },
+    {
+      "id": "e05",
+      "from": "dmz-web-01",
+      "to": "svc-build-agent",
+      "relation": "build_pipeline_trigger",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1.1,
+      "description": "Modeled web-tier ability to trigger a build pipeline."
+    },
+    {
+      "id": "e06",
+      "from": "dmz-app-01",
+      "to": "svc-build-agent",
+      "relation": "deployment_hook",
+      "tactic_id": "TA0008",
+      "technique_id": "T1072",
+      "weight": 1.1,
+      "description": "Modeled deployment hook from the application tier into CI/CD."
+    },
+    {
+      "id": "e07",
+      "from": "id-jdoe",
+      "to": "ws-finance-01",
+      "relation": "interactive_logon",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1,
+      "description": "Modeled standard user logon to an assigned workstation."
+    },
+    {
+      "id": "e08",
+      "from": "ws-finance-01",
+      "to": "id-svc-deploy",
+      "relation": "cached_service_credential",
+      "tactic_id": "TA0006",
+      "technique_id": "T1552",
+      "weight": 1.4,
+      "description": "Modeled exposure of a service account credential on a workstation."
+    },
+    {
+      "id": "e09",
+      "from": "svc-build-agent",
+      "to": "id-svc-deploy",
+      "relation": "pipeline_secret_access",
+      "tactic_id": "TA0006",
+      "technique_id": "T1552",
+      "weight": 1.3,
+      "description": "Modeled CI/CD pipeline secret scope granting deploy identity."
+    },
+    {
+      "id": "e10",
+      "from": "svc-build-agent",
+      "to": "dc-corp-01",
+      "relation": "directory_bind",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1.2,
+      "description": "Modeled directory bind performed by the build agent."
+    },
+    {
+      "id": "e11",
+      "from": "id-svc-deploy",
+      "to": "dc-corp-01",
+      "relation": "privileged_directory_access",
+      "tactic_id": "TA0004",
+      "technique_id": "T1098",
+      "weight": 1.4,
+      "description": "Modeled elevated directory permissions held by the deploy identity."
+    },
+    {
+      "id": "e12",
+      "from": "id-svc-deploy",
+      "to": "vault-secrets",
+      "relation": "vault_api_access",
+      "tactic_id": "TA0004",
+      "technique_id": "T1098",
+      "weight": 1.2,
+      "description": "Modeled secret-read permission on the production vault."
+    },
+    {
+      "id": "e13",
+      "from": "dc-corp-01",
+      "to": "id-tier0-admin",
+      "relation": "tier0_account_mapping",
+      "tactic_id": "TA0006",
+      "technique_id": "T1078",
+      "weight": 1.5,
+      "description": "Modeled domain-tier privilege path to a Tier0 administrator identity."
+    },
+    {
+      "id": "e14",
+      "from": "dc-corp-01",
+      "to": "db-payroll",
+      "relation": "service_logon_right",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1.3,
+      "description": "Modeled service logon right from domain controller to payroll database."
+    },
+    {
+      "id": "e15",
+      "from": "id-tier0-admin",
+      "to": "db-payroll",
+      "relation": "administrative_query",
+      "tactic_id": "TA0009",
+      "technique_id": "T1005",
+      "weight": 1.1,
+      "description": "Modeled administrative query access to sensitive payroll records."
+    },
+    {
+      "id": "e16",
+      "from": "id-tier0-admin",
+      "to": "vault-secrets",
+      "relation": "vault_admin_unlock",
+      "tactic_id": "TA0006",
+      "technique_id": "T1078",
+      "weight": 1.2,
+      "description": "Modeled administrative unlock capability on the production vault."
+    },
+    {
+      "id": "e17",
+      "from": "id-tier0-admin",
+      "to": "code-signing-ca",
+      "relation": "ca_signing_role",
+      "tactic_id": "TA0004",
+      "technique_id": "T1098",
+      "weight": 1.5,
+      "description": "Modeled signing-role assignment on the code-signing CA."
+    },
+    {
+      "id": "e18",
+      "from": "id-jdoe",
+      "to": "svc-build-agent",
+      "relation": "ci_project_access",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "weight": 1.3,
+      "description": "Modeled standard user membership in a CI/CD project group."
+    }
+  ],
+  "scenario": [
+    {
+      "id": "S01",
+      "order": 1,
+      "tactic_id": "TA0001",
+      "tactic_name": "Initial Access",
+      "technique_id": "T1078",
+      "actor": "Emulated Contractor Persona",
+      "asset_id": "ext-contractor-vpn",
+      "description": "Emulated authenticated VPN entry from a contractor identity."
+    },
+    {
+      "id": "S02",
+      "order": 2,
+      "tactic_id": "TA0002",
+      "tactic_name": "Execution",
+      "technique_id": "T1059",
+      "actor": "Emulated Operator",
+      "asset_id": "ws-finance-01",
+      "description": "Emulated authorized script interpreter execution on the workstation."
+    },
+    {
+      "id": "S03",
+      "order": 3,
+      "tactic_id": "TA0006",
+      "tactic_name": "Credential Access",
+      "technique_id": "T1552",
+      "actor": "Emulated Operator",
+      "asset_id": "ws-finance-01",
+      "description": "Emulated access to a modeled cached service credential."
+    },
+    {
+      "id": "S04",
+      "order": 4,
+      "tactic_id": "TA0008",
+      "tactic_name": "Lateral Movement",
+      "technique_id": "T1021",
+      "actor": "Emulated Operator",
+      "asset_id": "svc-build-agent",
+      "description": "Emulated remote service use to reach the CI/CD build agent."
+    },
+    {
+      "id": "S05",
+      "order": 5,
+      "tactic_id": "TA0004",
+      "tactic_name": "Privilege Escalation",
+      "technique_id": "T1098",
+      "actor": "Emulated Operator",
+      "asset_id": "id-svc-deploy",
+      "description": "Emulated privileged role assumption by the deploy service identity."
+    },
+    {
+      "id": "S06",
+      "order": 6,
+      "tactic_id": "TA0007",
+      "tactic_name": "Discovery",
+      "technique_id": "T1087",
+      "actor": "Emulated Operator",
+      "asset_id": "dc-corp-01",
+      "description": "Emulated directory enumeration against the modeled domain controller."
+    },
+    {
+      "id": "S07",
+      "order": 7,
+      "tactic_id": "TA0009",
+      "tactic_name": "Collection",
+      "technique_id": "T1005",
+      "actor": "Emulated Operator",
+      "asset_id": "db-payroll",
+      "description": "Emulated read of a labeled sensitive payroll dataset."
+    },
+    {
+      "id": "S08",
+      "order": 8,
+      "tactic_id": "TA0010",
+      "tactic_name": "Exfiltration",
+      "technique_id": "T1041",
+      "actor": "Emulated Operator",
+      "asset_id": "vault-secrets",
+      "description": "Emulated egress of labeled vault secrets over an approved test channel."
+    }
+  ]
+}

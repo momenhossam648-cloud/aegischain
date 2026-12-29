@@ -1,0 +1,108 @@
+{
+  "events": [
+    {
+      "id": "ev-a01",
+      "timestamp": "2026-04-02T10:05:09Z",
+      "tactic_id": "TA0001",
+      "technique_id": "T1078",
+      "asset_id": "ext-contractor-vpn",
+      "source": "idp",
+      "detector": "VPN Anomalous Logon",
+      "severity": "high",
+      "confidence": 0.92,
+      "status": "fired",
+      "message": "Baseline VPN logon detection retained."
+    },
+    {
+      "id": "ev-a02",
+      "timestamp": "2026-04-02T10:11:44Z",
+      "tactic_id": "TA0002",
+      "technique_id": "T1059",
+      "asset_id": "ws-finance-01",
+      "source": "edr",
+      "detector": "Script Host Behavioral Rule",
+      "severity": "high",
+      "confidence": 0.94,
+      "status": "fired",
+      "message": "New behavioral rule replaces informational script logging."
+    },
+    {
+      "id": "ev-a03",
+      "timestamp": "2026-04-02T10:16:20Z",
+      "tactic_id": "TA0006",
+      "technique_id": "T1552",
+      "asset_id": "ws-finance-01",
+      "source": "edr",
+      "detector": "Credential Cache Access Guard",
+      "severity": "critical",
+      "confidence": 0.91,
+      "status": "alert",
+      "message": "Credential-cache guard alerted on emulated access."
+    },
+    {
+      "id": "ev-a04",
+      "timestamp": "2026-04-02T10:22:07Z",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "asset_id": "svc-build-agent",
+      "source": "edr",
+      "detector": "Remote Service Execution",
+      "severity": "high",
+      "confidence": 0.88,
+      "status": "fired",
+      "message": "Tuned lateral-movement detection replaced the suppressed heuristic."
+    },
+    {
+      "id": "ev-a05",
+      "timestamp": "2026-04-02T10:22:09Z",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "asset_id": "svc-build-agent",
+      "source": "netflow",
+      "detector": "Build Agent Egress Correlation",
+      "severity": "medium",
+      "confidence": 0.72,
+      "status": "alert",
+      "message": "Independent network-source corroboration."
+    },
+    {
+      "id": "ev-a06",
+      "timestamp": "2026-04-02T10:29:53Z",
+      "tactic_id": "TA0004",
+      "technique_id": "T1098",
+      "asset_id": "id-svc-deploy",
+      "source": "idp",
+      "detector": "Service Principal Privilege Change",
+      "severity": "critical",
+      "confidence": 0.96,
+      "status": "alert",
+      "message": "New privileged-role alert on the deploy identity."
+    },
+    {
+      "id": "ev-a07",
+      "timestamp": "2026-04-02T10:34:18Z",
+      "tactic_id": "TA0007",
+      "technique_id": "T1087",
+      "asset_id": "dc-corp-01",
+      "source": "siem",
+      "detector": "Directory Enumeration Correlation",
+      "severity": "high",
+      "confidence": 0.82,
+      "status": "fired",
+      "message": "Correlated directory enumeration rule promoted to alerting."
+    },
+    {
+      "id": "ev-a08",
+      "timestamp": "2026-04-02T10:41:02Z",
+      "tactic_id": "TA0009",
+      "technique_id": "T1005",
+      "asset_id": "db-payroll",
+      "source": "dlp",
+      "detector": "Sensitive Query Export Rule",
+      "severity": "high",
+      "confidence": 0.85,
+      "status": "alert",
+      "message": "New DLP rule detects labeled payroll collection."
+    }
+  ]
+}

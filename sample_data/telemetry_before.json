@@ -1,0 +1,56 @@
+{
+  "events": [
+    {
+      "id": "ev-b01",
+      "timestamp": "2026-03-15T09:12:04Z",
+      "tactic_id": "TA0001",
+      "technique_id": "T1078",
+      "asset_id": "ext-contractor-vpn",
+      "source": "idp",
+      "detector": "VPN Anomalous Logon",
+      "severity": "high",
+      "confidence": 0.92,
+      "status": "fired",
+      "message": "Synthetic high-confidence VPN logon alert for the emulated persona."
+    },
+    {
+      "id": "ev-b02",
+      "timestamp": "2026-03-15T09:18:31Z",
+      "tactic_id": "TA0002",
+      "technique_id": "T1059",
+      "asset_id": "ws-finance-01",
+      "source": "edr",
+      "detector": "Script Host Baseline",
+      "severity": "low",
+      "confidence": 0.35,
+      "status": "informational",
+      "message": "Script host activity logged without an alertable rule match."
+    },
+    {
+      "id": "ev-b03",
+      "timestamp": "2026-03-15T09:24:10Z",
+      "tactic_id": "TA0008",
+      "technique_id": "T1021",
+      "asset_id": "svc-build-agent",
+      "source": "netflow",
+      "detector": "Lateral Service Heuristic",
+      "severity": "medium",
+      "confidence": 0.65,
+      "status": "suppressed",
+      "message": "Heuristic matched but was suppressed by tuning exception."
+    },
+    {
+      "id": "ev-b04",
+      "timestamp": "2026-03-15T09:31:52Z",
+      "tactic_id": "TA0007",
+      "technique_id": "T1087",
+      "asset_id": "dc-corp-01",
+      "source": "siem",
+      "detector": "Directory Query Volume",
+      "severity": "low",
+      "confidence": 0.40,
+      "status": "informational",
+      "message": "Unusual query volume recorded as informational only."
+    }
+  ]
+}
